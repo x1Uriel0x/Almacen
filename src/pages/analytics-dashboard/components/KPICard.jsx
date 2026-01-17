@@ -15,30 +15,32 @@ const KPICard = ({ title, value, change, changeType, icon, iconColor }) => {
   };
 
   return (
-    <div className="bg-card rounded-lg p-18 md:p-24 lg:p-28 shadow-md border border-border transition-smooth hover:shadow-lg">
-      <div className="flex items-start justify-between mb-12">
-        <div className="flex-1">
-          <p className="text-sm md:text-base font-caption text-muted-foreground mb-6">
-            {title}
-          </p>
-          <h3 className="text-2xl md:text-3xl lg:text-4xl font-heading font-semibold text-foreground data-text">
-            {value}
-          </h3>
-        </div>
-        <div 
-          className="flex items-center justify-center w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-lg transition-smooth"
-          style={{ backgroundColor: `${iconColor}15` }}
-        >
-          <Icon name={icon} size={24} color={iconColor} />
-        </div>
+    <div className="bg-card rounded-lg p-6 shadow-md border border-border hover:shadow-lg transition-smooth">
+
+      {/* Ícono arriba a la izquierda */}
+      <div
+        className="flex items-center justify-center w-12 h-12 rounded-lg mb-4"
+        style={{ backgroundColor: `${iconColor}15` }}
+      >
+        <Icon name={icon} size={24} color={iconColor} />
       </div>
-      <div className={`flex items-center text-sm md:text-base font-body ${getChangeColor()}`}>
-        <Icon name={getChangeIcon()} size={16} className="mr-6" />
+
+      {/* Texto */}
+      <p className="text-sm font-caption text-muted-foreground mb-1">
+        {title}
+      </p>
+
+      <h3 className="text-2xl font-heading font-semibold text-foreground data-text mb-2">
+        {value}
+      </h3>
+
+      {/* Cambio */}
+      <div className={`flex items-center text-sm font-body ${getChangeColor()}`}>
+        <Icon name={getChangeIcon()} size={16} className="mr-1" />
         <span className="font-medium">{change}</span>
-        <span className="text-muted-foreground ml-6">vs mes anterior</span>
+        <span className="text-muted-foreground ml-2">vs mes anterior</span>
       </div>
     </div>
   );
 };
-
 export default KPICard;

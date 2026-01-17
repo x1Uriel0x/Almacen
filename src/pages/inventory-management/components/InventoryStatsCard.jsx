@@ -27,21 +27,23 @@ const InventoryStatsCard = ({ icon, label, value, trend, trendValue, variant = '
   };
 
   return (
-    <div className={`${variantStyles?.[variant]} border-2 rounded-xl p-24 md:p-28 transition-all duration-300 hover:shadow-xl hover:scale-[1.02] hover:-translate-y-1`}>
-      <div className="flex items-start justify-between mb-16">
+    <div className={`${variantStyles?.[variant]} border-2 rounded-xl p-24 md:p-28 transition-all duration-300 hover:shadow-xl hover:scale-[1.02] hover:-translate-y-1 relative`}>
+      <div className="absolute top-6 left-6">
         <div className={`flex items-center justify-center w-[56px] h-[56px] md:w-[64px] md:h-[64px] ${iconContainerStyles?.[variant]} rounded-xl`}>
-          <Icon name={icon} size={28} color={iconColors?.[variant]} />
+          <Icon name={icon} size={20} color={iconColors?.[variant]} />
         </div>
-        {trend && (
+      </div>
+      {trend && (
+        <div className="absolute top-6 right-6">
           <div className={`flex items-center space-x-6 px-12 py-6 rounded-lg shadow-sm ${
             trend === 'up' ? 'bg-success/20 text-success border border-success/30' : 'bg-error/20 text-error border border-error/30'
           }`}>
             <Icon name={trend === 'up' ? 'TrendingUp' : 'TrendingDown'} size={16} />
             <span className="text-sm font-caption font-semibold">{trendValue}</span>
           </div>
-        )}
-      </div>
-      <div>
+        </div>
+      )}
+      <div className="pt-20 md:pt-24">
         <p className="text-sm md:text-base font-caption text-muted-foreground mb-6 font-medium uppercase tracking-wide">{label}</p>
         <p className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground data-text">
           {value}
@@ -49,6 +51,6 @@ const InventoryStatsCard = ({ icon, label, value, trend, trendValue, variant = '
       </div>
     </div>
   );
-};
+};    
 
 export default InventoryStatsCard;

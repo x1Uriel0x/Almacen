@@ -10,6 +10,7 @@ import InventoryMobileCard from './components/InventoryMobileCard';
 import BulkActionsBar from './components/BulkActionsBar';
 import LowStockAlerts from './components/LowStockAlerts';
 import PaginationControls from './components/PaginationControls';
+import AddProductModal from './components/AddProductModal';
 import Button from '../../components/ui/Button';
 
 
@@ -30,6 +31,7 @@ const InventoryManagement = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 1024);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
   useEffect(() => {
     const handleResize = () => {
@@ -348,9 +350,11 @@ const InventoryManagement = () => {
             size="lg"
             iconName="Plus"
             iconPosition="left"
+            onClick={() => setIsAddModalOpen(true)}
           >
             Agregar Producto
-          </Button>
+           </Button>
+
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-18 md:gap-24 mb-24">

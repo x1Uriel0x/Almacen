@@ -331,7 +331,7 @@ const ProductMovementHistory = () => {
         autoHideDuration={10000} />
 
       }
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+      <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10">
 
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-8 md:mb-12 gap-6">
           <div>
